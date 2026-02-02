@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>will you be my valentine, ray?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      overflow-x: hidden;
+      color: #fff;
+      text-align: center;
+    }
+
+    .container {
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      margin-top: 60px;
+      animation: pop 1s ease;
+    }
+
+    p {
+      font-size: 1.15rem;
+      opacity: 0.95;
+      line-height: 1.6;
+    }
+
+    .btns { margin-top: 35px; }
+
+    button {
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .yes {
+      background: #ff4d6d;
+      color: white;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .yes:hover { transform: scale(1.08); }
+
+    .ghost {
+      background: rgba(255,255,255,0.85);
+      color: #ff4d6d;
+    }
+
+    .no {
+      background: #fff;
+      color: #ff4d6d;
+      position: absolute;
+    }
+
+    input {
+      padding: 12px;
+      border-radius: 20px;
+      border: none;
+      width: 230px;
+      text-align: center;
+      font-size: 1rem;
+    }
+
+    .hidden { display: none; }
+
+    .message {
+      font-size: 1.25rem;
+      margin-top: 30px;
+      animation: pop 0.8s ease;
+      padding: 0 20px;
+    }
+
+    .warn {
+      margin-top: 15px;
+      color: #fff3cd;
+      font-size: 1rem;
+    }
+
+    .monkey { font-size: 2rem; margin-top: 10px; }
+
+    @keyframes pop {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(45deg);
+      animation: float 5s linear infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+      position: absolute;
+    }
+
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: -10px; top: 0; }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(45deg); opacity: 1; }
+      100% { transform: translateY(-10vh) rotate(45deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 0 : PASSWORD -->
+  <div class="container" id="page0">
+    <h1>private access 🔒</h1>
+    <p>enter your roblox id password</p>
+    <input id="pass" placeholder="your roblox id" />
+    <div class="btns">
+      <button class="yes" onclick="checkPass()">enter</button>
+    </div>
+    <p id="wrong" class="warn hidden">wrong password. ray would know this 😼</p>
+  </div>
+
+  <!-- PAGE 1 -->
+  <div class="container hidden" id="page1">
+    <h1>question 1</h1>
+    <p>when did we first meet?</p>
+    <div class="btns">
+      <button onclick="wrong('be serious 😐')">12 oct 2025</button>
+      <button onclick="goToPage(2)">13 oct 2025</button>
+      <button onclick="wrong('nice try but no 🙄')">14 oct 2025</button>
+    </div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="container hidden" id="page2">
+    <h1>question 2</h1>
+    <p>what kind of couple are we?</p>
+    <div class="btns">
+      <button onclick="goToPage(3)">two chaotic monkeys 🐒</button>
+      <button onclick="goToPage(3)">emotionally attached idiots 💀</button>
+    </div>
+  </div>
+
+  <!-- PAGE 3 -->
+  <div class="container hidden" id="page3">
+    <h1>question 3</h1>
+    <p>who fell first?</p>
+    <div class="btns">
+      <button onclick="goToPage(4)">ray</button>
+      <button onclick="wrong('nice try 😌')">tontawan</button>
+    </div>
+  </div>
+
+  <!-- PAGE 4 -->
+  <div class="container hidden" id="page4">
+    <h1>question 4</h1>
+    <p>who do you miss the most?</p>
+    <div class="btns">
+      <button onclick="goToPage(5)">tontawan obviously</button>
+      <button onclick="wrong('wrong answer 😏')">someone else</button>
+    </div>
+  </div>
+
+  <!-- PAGE 5 : FINAL QUESTION -->
+  <div class="container hidden" id="page5">
+    <h1>final question</h1>
+    <p>ray, will you be my valentine? 💖</p>
+    <div class="monkey">🐒🐒</div>
+
+    <div class="btns">
+      <button class="yes" onclick="sayYes()">yes, my monkey 💕</button>
+      <button class="no" id="noBtn">no 🙈</button>
+    </div>
+
+    <div class="message hidden" id="message">
+      <p>
+        yay… you really chose me 😳💞<br><br> hi ray, it’s me, tontawan.<br> somehow two random players in roblox turned into this silly, real thing. <br><br> i still can’t believe we met in roblox of all places. just two silly little monkeys jumping around in a game, and somehow i fell for you. <br><br> being with you feels easy. laughing together, teasing each other, sharing dumb moments like a pair of monkeys with one brain cell. <br><br> so… i have a very serious question 🙊💍<br> what if this was a tiny monkey proposal?<br> no pressure, no real ring (yet 👀),<br> just me asking if you’d want to keep choosing me,<br> today, tomorrow, and every day we log in together.<br><br> i love you more than bananas 🍌💖 </p>
+
+
+      <div class="btns">
+        <button class="yes" onclick="goToPage(6)">next 💕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 6 : MUSIC -->
+  <div class="container hidden" id="page6" style="background: linear-gradient(135deg,#ffb3b3,#ffcfcf);">
+    <h1>this song is for you 🎶</h1>
+    <p>close your eyes and listen</p>
+
+    <div style="margin:40px auto; max-width:320px; background:#fff; padding:20px 24px; border-radius:40px; box-shadow:0 15px 30px rgba(0,0,0,0.2);">
+      <audio controls style="width:100%;">
+        <source src="love.mp3" type="audio/mpeg">
+      </audio>
+    </div>
+
+    <div class="btns">
+      <button class="yes" onclick="goToPage(0)">back to us 🐒💖</button>
+    </div>
+  </div>
+
+  <script>
+    function goToPage(n) {
+      document.querySelectorAll('.container').forEach(p => p.classList.add('hidden'));
+      document.getElementById('page' + n).classList.remove('hidden');
+    }
+
+    function checkPass() {
+      const v = document.getElementById('pass').value;
+      if (v === 'ilovetawan67') goToPage(1);
+      else document.getElementById('wrong').classList.remove('hidden');
+    }
+
+    function wrong(msg) {
+      alert(msg);
+    }
+
+    const noBtn = document.getElementById('noBtn');
+    if (noBtn) {
+      noBtn.addEventListener('mouseover', () => {
+        noBtn.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+        noBtn.style.top = Math.random() * (window.innerHeight - 50) + 'px';
+      });
+    }
+
+    function sayYes() {
+      document.getElementById('message').classList.remove('hidden');
+      setInterval(() => {
+        const h = document.createElement('div');
+        h.className = 'heart';
+        h.style.left = Math.random() * window.innerWidth + 'px';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 6000);
+      }, 350);
+    }
+  </script>
+
+</body>
+</html>
